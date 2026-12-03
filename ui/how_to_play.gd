@@ -9,6 +9,7 @@ const MAIN_MENU_PATH: String = "res://ui/main_menu.tscn"
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	AudioManager.play_music(&"menu")
 	body.text = _build_text()
 	back_button.pressed.connect(_go_back)
 	back_button.grab_focus()
@@ -20,6 +21,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _go_back() -> void:
+	AudioManager.play_ui(&"ui_back")
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 

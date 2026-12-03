@@ -9,6 +9,7 @@ var spawn_points: Node3D
 
 
 func _ready() -> void:
+	AudioManager.set_match_music_enabled(true)
 	_load_selected_level()
 	if not TagGame.game_over.is_connected(_on_game_over):
 		TagGame.game_over.connect(_on_game_over)
@@ -60,6 +61,7 @@ func _on_game_over(_winner_id: int) -> void:
 
 
 func _exit_tree() -> void:
+	AudioManager.set_match_music_enabled(false)
 	TagGame.stop_game()
 	if TagGame.game_over.is_connected(_on_game_over):
 		TagGame.game_over.disconnect(_on_game_over)

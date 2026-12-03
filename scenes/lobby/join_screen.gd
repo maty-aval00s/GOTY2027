@@ -15,12 +15,16 @@ extends Control
 
 
 func _ready() -> void:
+	AudioManager.play_music(&"lobby")
 	player_name.text = OS.get_environment("USERNAME") + (str(randi() % 1000) if OS.has_feature("editor")
  else "")
 	join_button.pressed.connect(_join)
 	error_timer.timeout.connect(func() -> void: error_label.hide())
 	error_label.hide()
-	back_button.pressed.connect(func() -> void: Lobby.instance.go_to_menu())
+	back_button.pressed.connect(func() -> void:
+		AudioManager.play_ui(&"ui_back")
+		Lobby.instance.go_to_menu()
+	)
 	multiplayer.connected_to_server.connect(_handle_connected_to_server)
 	multiplayer.connection_failed.connect(_handle_connection_failed)
 	
@@ -38,7 +42,8 @@ func _join() -> void:
 		error_timer.stop()
 		error_timer.start()
 		return
-	
+
+	AudioManager.play_ui(&"ui_confirm")
 	multiplayer.multiplayer_peer = peer
 	
 	get_tree().paused = true

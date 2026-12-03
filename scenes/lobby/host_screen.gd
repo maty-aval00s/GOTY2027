@@ -9,6 +9,7 @@ extends Control
 
 
 func _ready() -> void:
+	AudioManager.play_music(&"lobby")
 	player_name.text = OS.get_environment("USERNAME") + (str(randi() % 1000) if OS.has_feature("editor")
  else "")
 	player_name.caret_column = player_name.text.length()
@@ -16,7 +17,10 @@ func _ready() -> void:
 	host_button.pressed.connect(_host)
 	error_timer.timeout.connect(func() -> void: error_label.hide())
 	error_label.hide()
-	back_button.pressed.connect(func() -> void: Lobby.instance.go_to_menu())
+	back_button.pressed.connect(func() -> void:
+		AudioManager.play_ui(&"ui_back")
+		Lobby.instance.go_to_menu()
+	)
 
 
 func _host() -> void:
@@ -27,6 +31,7 @@ func _host() -> void:
 		error_timer.stop()
 		error_timer.start()
 		return
+	AudioManager.play_ui(&"ui_confirm")
 	multiplayer.multiplayer_peer = peer
 	Game.instance.add_player(Statics.PlayerData.new(multiplayer.get_unique_id(), player_name.text, 0))
 	Debug.add_to_window_title("Server")
