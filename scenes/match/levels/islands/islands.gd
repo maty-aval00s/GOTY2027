@@ -25,12 +25,5 @@ func handle_player_fell(player: Player) -> void:
 	spawn_player_randomly(player)
 
 func _ready() -> void:
+	# match.gd ya inicia TagGame y maneja el game over.
 	void_plane.player_fell.connect(handle_player_fell)
-	TagGame.game_over.connect(_on_game_over)
-		
-	if multiplayer.is_server():
-		TagGame.start_game()
-	
-
-func _on_game_over(_winner_id: int) -> void:
-	get_tree().change_scene_to_file("res://ui/game_over.tscn")
