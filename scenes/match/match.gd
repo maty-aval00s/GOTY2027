@@ -10,7 +10,8 @@ var spawn_points: Node3D
 
 func _ready() -> void:
 	_load_selected_level()
-	TagGame.game_over.connect(_on_game_over)
+	if not TagGame.game_over.is_connected(_on_game_over):
+		TagGame.game_over.connect(_on_game_over)
 	_spawn_players()
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		TagGame.start_game()
@@ -52,4 +53,13 @@ func _spawn_players() -> void:
 
 
 func _on_game_over(_winner_id: int) -> void:
-	get_tree().change_scene_to_file("res://ui/game_over.tscn")
+	if not is_inside_tree():
+		return
+	# Diferido: cambia de escena al final del frame, cuando ya terminó la física.
+	get_tree().change_scene_to_file.call_deferred("res://ui/game_over.tscn")
+
+
+func _exit_tree() -> void:
+	TagGame.stop_game()
+	if TagGame.game_over.is_connected(_on_game_over):
+		TagGame.game_over.disconnect(_on_game_over)

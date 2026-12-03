@@ -4,6 +4,7 @@ extends Control
 
 @onready var host: Button = %Host
 @onready var join: Button = %Join
+@onready var how_to_play: Button = %HowToPlay
 @onready var credits: Button = %Credits
 @onready var quit: Button = %Quit
 
@@ -16,6 +17,7 @@ func _ready() -> void:
 	quit.pressed.connect(func() -> void: get_tree().quit())
 	host.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/lobby/host_screen.tscn"))
 	join.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/lobby/join_screen.tscn"))
+	how_to_play.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://ui/how_to_play.tscn"))
 	credits.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://ui/credits.tscn"))
 	
 	host.grab_focus()

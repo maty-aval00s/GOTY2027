@@ -5,7 +5,7 @@ signal player_exploded(player_id: int)
 signal game_over(winner_id: int)
 signal life_lost(player_id:int)
 
-const START_TIME: float = 1000.0
+const START_TIME: float = 30.0
 const TAG_COOLDOWN: float = 1.0
 const SYNC_INTERVAL: float = 1.0
 const EXTRA_LIFE_TIME: float =25.0
@@ -44,6 +44,9 @@ func start_game() -> void:
 		return
 	match_winner_id = -1
 	alive_player_ids.clear()
+	extra_lives.clear()
+	_tag_cooldown_timer = 0.0
+	_sync_accum = 0.0
 	for p: Statics.PlayerData in Game.instance.players:
 		alive_player_ids.append(p.id)
 		if p.role == Statics.Role.doble_vida:
@@ -58,6 +61,15 @@ func _start_round() -> void:
 	it_player_id = chosen
 	_sync_game_active.rpc(true)
 	_sync_it.rpc(it_player_id, time_left)
+
+
+# Se llama al salir de la partida (match.gd) para que el servidor no siga
+# contando tiempo ni emitiendo game_over desde el lobby o el menú.
+func stop_game() -> void:
+	game_active = false
+	it_player_id = -1
+	alive_player_ids.clear()
+	extra_lives.clear()
 
 
 @rpc("authority", "call_local", "reliable")

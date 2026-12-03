@@ -112,7 +112,7 @@ func _handle_server_disconnected() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func go_to_lobby() -> void:
-	get_tree().change_scene_to_file("res://lobby/waiting_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/lobby/waiting_screen.tscn")
 
 
 func go_to_menu() -> void:
@@ -122,13 +122,13 @@ func go_to_menu() -> void:
 
 
 func go_to_host() -> void:
-	get_tree().change_scene_to_file("res://lobby/host_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/lobby/host_screen.tscn")
 	_skip_server_disconnect_action = true
 	reset()
 
 
 func go_to_join() -> void:
-	get_tree().change_scene_to_file("res://lobby/join_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/lobby/join_screen.tscn")
 	reset()
 
 
