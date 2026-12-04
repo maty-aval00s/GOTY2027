@@ -27,11 +27,22 @@ func set_active(enabled: bool) -> void:
 
 	for state: Dictionary in _mesh_states:
 		var mesh_instance: MeshInstance3D = state["mesh"]
+		if not is_instance_valid(mesh_instance):
+			continue
 		var original_overrides: Array = state["original_overrides"]
 		var glow_overrides: Array = state["glow_overrides"]
 		for surface_index: int in range(original_overrides.size()):
 			var material: Material = glow_overrides[surface_index] if enabled else original_overrides[surface_index]
 			mesh_instance.set_surface_override_material(surface_index, material)
+
+
+func refresh_targets() -> void:
+	if _is_active:
+		set_active(false)
+	_mesh_states.clear()
+	var target := get_node_or_null(target_path)
+	if target != null:
+		_collect_mesh_states(target)
 
 
 func _collect_mesh_states(node: Node) -> void:

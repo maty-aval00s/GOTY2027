@@ -22,6 +22,7 @@ const MATCH_SCENE_PATH: String = "res://scenes/match/match.tscn"
 
 var LOBBY_PLAYER_SCENE: PackedScene = preload("res://scenes/lobby/lobby_player.tscn")
 var _launching: bool = false
+var _character_picker: CharacterPicker
 
 
 
@@ -45,6 +46,14 @@ func _ready() -> void:
 	back_button.pressed.connect(_handle_back_pressed)
 	role_button.pressed.connect(_handle_role_pressed)
 	map_button.pressed.connect(_handle_map_pressed)
+	_character_picker = CharacterPicker.new()
+	_character_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	role_button.get_parent().add_child(_character_picker)
+	role_button.get_parent().move_child(_character_picker, role_button.get_index() + 1)
+	_character_picker.menu_opened.connect(func() -> void:
+		role_container.hide()
+		map_container.hide()
+	)
 	role_container.hide()
 	map_container.hide()
 	game_start_container.hide()
@@ -118,6 +127,7 @@ func _handle_back_pressed() -> void:
 
 func _handle_role_pressed() -> void:
 	AudioManager.play_ui(&"ui_click")
+	_character_picker.close_menu()
 	map_container.hide()
 	role_container.visible = not role_container.visible
 
@@ -126,6 +136,7 @@ func _handle_map_pressed() -> void:
 	if not _is_server() or not start_timer.is_stopped() or _launching:
 		return
 	AudioManager.play_ui(&"ui_click")
+	_character_picker.close_menu()
 	role_container.hide()
 	map_container.visible = not map_container.visible
 
@@ -187,6 +198,7 @@ func _start_timer() -> void:
 	start_timer.start()
 	game_start_container.show()
 	role_button.disabled = true
+	_character_picker.disabled = true
 	map_container.hide()
 	_update_map_controls()
 	AudioManager.play_ui(&"ui_confirm")
@@ -199,6 +211,7 @@ func _stop_timer() -> void:
 	start_timer.stop()
 	game_start_container.hide()
 	role_button.disabled = false
+	_character_picker.disabled = false
 	_update_map_controls()
 
 

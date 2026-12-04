@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b4h2s7cam4i0l" path="res://player/player_animations.gd" id="9_omcdu"]
 [ext_resource type="Script" uid="uid://bkj4feqlqq337" path="res://player/climb_controller.gd" id="10_q5dri"]
 [ext_resource type="Script" path="res://player/tagged_glow.gd" id="11_tagged"]
+[ext_resource type="Script" path="res://player/player_visuals.gd" id="12_visuals"]
 
 [sub_resource type="Animation" id="Animation_ne2ju"]
 resource_name = "mixamo_com"
@@ -17623,5 +17624,8 @@ script = ExtResource("10_q5dri")
 
 [node name="TaggedGlow" type="Node" parent="." unique_id=76212167]
 script = ExtResource("11_tagged")
+
+[node name="PlayerVisuals" type="Node" parent="." unique_id=1300384719]
+script = ExtResource("12_visuals")
 
 [editable path="UAL2_Standard"]

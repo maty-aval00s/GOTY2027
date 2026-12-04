@@ -68,6 +68,7 @@ extends CharacterBody3D
 @onready var tag_zone: Area3D = $TagZone
 @onready var animations: PlayerAnimations = \
 	$PlayerAnimations
+@onready var player_visuals: PlayerVisuals = $PlayerVisuals
 @onready var tagged_glow: TaggedGlow = $TaggedGlow
 
 # ===================
@@ -169,6 +170,7 @@ func _ready() -> void:
 	TagGame.player_exploded.connect(_on_player_exploded)
 	TagGame.it_changed.connect(_on_it_changed)
 	TagGame.game_over.connect(_on_tag_game_over)
+	player_visuals.visual_changed.connect(_on_player_visual_changed)
 	
 	# event handlers
 	climb.climb_started.connect(_on_climb_started)
@@ -195,6 +197,7 @@ func setup(player_data: Statics.PlayerData) -> void:
 		Game.instance.player_updated.connect(_on_player_data_updated)
 
 	set_multiplayer_authority(player_data.id)
+	player_visuals.apply_character(player_data.character_id)
 	_update_tagged_glow(TagGame.it_player_id)
 	_refresh_role_label()
 	camera_3d.current = is_multiplayer_authority()
@@ -1019,6 +1022,7 @@ func _on_player_data_updated(id: int) -> void:
 	if data == null:
 		return
 
+	player_visuals.apply_character(data.character_id)
 	role = data.role
 
 	_refresh_role_label()
@@ -1028,6 +1032,10 @@ func _on_player_data_updated(id: int) -> void:
 		
 	if role != Statics.Role.rapido:
 		dash.cancel(self)
+
+func _on_player_visual_changed() -> void:
+	tagged_glow.refresh_targets()
+	_update_tagged_glow(TagGame.it_player_id)
 
 # ============================================================
 # Crosshair

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://models/tung tung tung sahur/tung_tung_sahur_rigged.glb" id="1_sahur"]
+
+[node name="TungTungSahur" type="Node3D"]
+
+[node name="RiggedModel" parent="." instance=ExtResource("1_sahur")]

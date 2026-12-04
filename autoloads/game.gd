@@ -116,6 +116,36 @@ func set_current_player_role(role: Statics.Role) -> void:
 	set_player_role.rpc(multiplayer.get_unique_id(), role)
 
 
+@rpc("any_peer", "reliable")
+func request_player_character(id: int, character_id: String) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() != id:
+		return
+
+	var selected_id := StringName(character_id)
+	if not CharacterCatalog.contains_id(selected_id):
+		return
+	_sync_player_character.rpc(id, character_id)
+
+
+@rpc("authority", "reliable", "call_local")
+func _sync_player_character(id: int, character_id: String) -> void:
+	var player: Statics.PlayerData = get_player(id)
+	if player == null:
+		return
+	player.character_id = StringName(character_id)
+	player_updated.emit(id)
+
+
+func set_current_player_character(character_id: StringName) -> void:
+	var player_id: int = multiplayer.get_unique_id()
+	if multiplayer.is_server():
+		_sync_player_character.rpc(player_id, String(character_id))
+	else:
+		request_player_character.rpc_id(1, player_id, String(character_id))
+
+
 @rpc("any_peer", "reliable", "call_local")
 func set_player_vote(id: int, vote: bool) -> void:
 	var player: Statics.PlayerData = get_player(id)

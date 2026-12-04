@@ -13,7 +13,8 @@ func _ready() -> void:
 			0,
 			test_player.name,
 			i,
-			test_player.role
+			test_player.role,
+			test_player.character_id
 		)
 		Game.instance.players.push_back(player)
 	
