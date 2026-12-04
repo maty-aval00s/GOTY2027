@@ -68,6 +68,7 @@ extends CharacterBody3D
 @onready var tag_zone: Area3D = $TagZone
 @onready var animations: PlayerAnimations = \
 	$PlayerAnimations
+@onready var tagged_glow: TaggedGlow = $TaggedGlow
 
 # ===================
 # hud
@@ -166,6 +167,8 @@ func _ready() -> void:
 
 	tag_zone.body_entered.connect(_on_tag_zone_body_entered)
 	TagGame.player_exploded.connect(_on_player_exploded)
+	TagGame.it_changed.connect(_on_it_changed)
+	TagGame.game_over.connect(_on_tag_game_over)
 	
 	# event handlers
 	climb.climb_started.connect(_on_climb_started)
@@ -192,6 +195,7 @@ func setup(player_data: Statics.PlayerData) -> void:
 		Game.instance.player_updated.connect(_on_player_data_updated)
 
 	set_multiplayer_authority(player_data.id)
+	_update_tagged_glow(TagGame.it_player_id)
 	_refresh_role_label()
 	camera_3d.current = is_multiplayer_authority()
 
@@ -206,6 +210,19 @@ func setup(player_data: Statics.PlayerData) -> void:
 			"Rol: %s" % Statics.get_role_name(role),
 			6.0
 		)
+
+func _on_it_changed(player_id: int, _time_left: float) -> void:
+	_update_tagged_glow(player_id)
+
+func _update_tagged_glow(player_id: int) -> void:
+	var should_glow: bool = (
+		TagGame.game_active
+		and player_id == get_multiplayer_authority()
+	)
+	tagged_glow.set_active(should_glow)
+
+func _on_tag_game_over(_winner_id: int) -> void:
+	tagged_glow.set_active(false)
 
 # ============================================================
 # Input
