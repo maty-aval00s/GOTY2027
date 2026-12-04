@@ -44,6 +44,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if PauseMenu.is_open:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_yaw -= event.relative.x * MOUSE_SENS
 		_pitch = clampf(

@@ -13,6 +13,7 @@ func _ready() -> void:
 	if not TagGame.game_over.is_connected(_on_game_over):
 		TagGame.game_over.connect(_on_game_over)
 	_spawn_players()
+	add_child(PauseMenu.new())
 	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
 		TagGame.start_game()
 
