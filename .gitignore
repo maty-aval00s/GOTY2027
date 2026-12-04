@@ -14,4 +14,10 @@ export_presets.cfg
 data_*/
 mono_crash.*.json
 
+builds/*.exe 
+GOTY2027.exe
+hito1.exe
+
 builds/
+test/
+_audio_src/

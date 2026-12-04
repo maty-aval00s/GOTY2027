@@ -1,21 +1,59 @@
-[gd_scene load_steps=3 format=3 uid="uid://dj66nte78u87x"]
+[gd_scene format=3 uid="uid://dj66nte78u87x"]
 
-[ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://lobby/lobby_screen.tscn" id="1_m3vk0"]
+[ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://scenes/lobby/lobby_screen.tscn" id="1_m3vk0"]
 [ext_resource type="Script" uid="uid://cuqvj8grm28qy" path="res://ui/credits.gd" id="2_hvxmk"]
 
-[node name="CreditsScreen" instance=ExtResource("1_m3vk0")]
+[node name="CreditsScreen" unique_id=1147308498 instance=ExtResource("1_m3vk0")]
 script = ExtResource("2_hvxmk")
 
-[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" index="0"]
+[node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(519010346) index="0" unique_id=1499382565]
 text = "Credits"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" index="0"]
+[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" parent_id_path=PackedInt32Array(1946858550) index="0" unique_id=795054426]
 theme_type_variation = &"Zero"
 
-[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0"]
+[node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" type="RichTextLabel" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" index="0" unique_id=516718647]
 layout_mode = 2
 bbcode_enabled = true
-text = "[center]
-[b]Lobby[/b]
+text = "[center][font_size=40][color=#FFD23F]GOTY 2027[/color][/font_size]
+
+[b][color=#FFD23F]Diseño y programación[/color][/b]
+Amaro Jaque M.
+Gabriel C. Díaz
+Ignacio Rodríguez
+Matías Ávalos
+
+[b][color=#FFD23F]Modelo del personaje[/color][/b]
+Ucursito — modelado por el equipo
+
+[b][color=#FFD23F]Animaciones[/color][/b]
+Quaternius — Universal Animation Library 1 y 2 (CC0)
+
+[b][color=#FFD23F]Texturas[/color][/b]
+Screaming Brain Studios — Tiny Texture Pack (CC0)
+
+[b][color=#FFD23F]Cielos[/color][/b]
+The_KnightShift — Skybox Sampler (MIT)
+
+[b][color=#FFD23F]Terreno[/color][/b]
+Cory Petkovsek y Roope Palmroos — Terrain3D (MIT)
+
+[b][color=#FFD23F]Música (CC0)[/color][/b]
+qubodup — Two Simple Game Music Loops
+ElectronicFreaker — SpacyLoop
+Fupi — Empacotatron
+MintoDog — Racing Game Menu
+
+[b][color=#FFD23F]Efectos de sonido (CC0)[/color][/b]
+Kenney — Interface Sounds, 50 RPG SFX, Sci-fi Sounds, 85 Music Jingles, 63 Digital SFX
+phoenix1291 — Sound Effects Pack 2
+Listener — Sound Effects for Platformer
+
+[b][color=#FFD23F]Fuente[/color][/b]
+Vernon Adams — Bangers (SIL Open Font License)
+
+[b][color=#FFD23F]Plantilla de lobby multijugador[/color][/b]
 Elías Zelada
-[/center]"
+
+[b][color=#FFD23F]Motor[/color][/b]
+Godot Engine (MIT)[/center]"

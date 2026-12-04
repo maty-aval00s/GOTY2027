@@ -1,0 +1,420 @@
+[gd_scene format=3 uid="uid://cotmci4y8vupf"]
+
+[ext_resource type="Material" uid="uid://bcltcwmka83th" path="res://addons/skybox_sampler/skies/02_golden_hour.tres" id="1_acuvh"]
+[ext_resource type="Script" uid="uid://cdha3f8pjhk4x" path="res://scenes/match/levels/islands/islands.gd" id="1_mryoe"]
+[ext_resource type="PackedScene" uid="uid://dmxaoy1chryah" path="res://scenes/match/player/player.tscn" id="2_aesq7"]
+[ext_resource type="Script" uid="uid://cf25gb5p6oca1" path="res://scenes/match/levels/islands/void.gd" id="3_aesq7"]
+[ext_resource type="Texture2D" uid="uid://f085c0wxi001" path="res://assets/textures/Grass/Grass_02-128x128.png" id="3_ghwwy"]
+[ext_resource type="Texture2D" uid="uid://p461uh2rgfsg" path="res://assets/textures/Bricks/Bricks_23-128x128.png" id="4_wscmw"]
+[ext_resource type="Texture2D" uid="uid://byeux1vtb4oc3" path="res://assets/textures/Bricks/Bricks_24-128x128.png" id="5_d34ql"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jutmd"]
+height = 5.0
+radius = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8e20f"]
+top_radius = 5.0
+bottom_radius = 5.0
+height = 5.0
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_po0d3"]
+albedo_texture = ExtResource("5_d34ql")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_st5ch"]
+albedo_texture = ExtResource("5_d34ql")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xuyb6"]
+albedo_texture = ExtResource("5_d34ql")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37b0k"]
+albedo_texture = ExtResource("3_ghwwy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y1f03"]
+albedo_texture = ExtResource("4_wscmw")
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = ExtResource("1_acuvh")
+
+[sub_resource type="Environment" id="Environment_v3bsq"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+reflected_light_source = 2
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_8e20f"]
+
+[node name="Islands" type="Node3D" unique_id=837601438]
+script = ExtResource("1_mryoe")
+player_scene = ExtResource("2_aesq7")
+
+[node name="map_geometry" type="Node" parent="." unique_id=1187190967]
+
+[node name="side islands 2" type="Node" parent="map_geometry" unique_id=1872751148]
+
+[node name="central_island" type="StaticBody3D" parent="map_geometry" unique_id=2025242119]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -9.281727, -2.4564476, -11.475014)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/central_island" unique_id=1991983226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2172072, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/central_island" unique_id=489747887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2114573, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_po0d3")
+
+[node name="big_island2" type="StaticBody3D" parent="map_geometry" unique_id=489089674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.272156, 18.520561, -15.72712)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/big_island2" unique_id=1936399985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.631391, -2.6841204)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/big_island2" unique_id=1755030079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6968894, -2.7092743)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_po0d3")
+
+[node name="central_island2" type="StaticBody3D" parent="map_geometry" unique_id=1156496390]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -11.518111, -0.48418236, -0.29480743)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/central_island2" unique_id=1217352558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2355857, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/central_island2" unique_id=1631219968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2114573, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_st5ch")
+
+[node name="central_island3" type="StaticBody3D" parent="map_geometry" unique_id=104392297]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -3.6576176, 1.9078169, -2.5700264)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/central_island3" unique_id=5844646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3993225, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/central_island3" unique_id=1241243910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2114573, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_xuyb6")
+
+[node name="smaller islands" type="Node" parent="map_geometry" unique_id=1758696728]
+
+[node name="parkour island" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=1919939822]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -53.442867, 3.5056534, 8.700501)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island" unique_id=214918963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island" unique_id=381890206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island" unique_id=167211725]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island2" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=1776291818]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -22.462023, 11.508476, 19.741009)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island2" unique_id=983521738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island2" unique_id=1385415866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island2" unique_id=2088574715]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island8" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=381842199]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -32.447556, 13.229698, 11.769091)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island8" unique_id=1514626547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island8" unique_id=1749887732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island8" unique_id=1724937508]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island9" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=860355150]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -39.32984, 16.023174, -1.2816467)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island9" unique_id=1411668375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island9" unique_id=229260916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island9" unique_id=789759821]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island3" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=1163541977]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -57.922832, 14.510664, -36.443554)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island3" unique_id=1045632948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island3" unique_id=816897232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island3" unique_id=982786923]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island4" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=1311824870]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -14.667721, 8.318132, -56.351337)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island4" unique_id=743690673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island4" unique_id=436945428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island4" unique_id=1795895996]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island5" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=436351456]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 17.639814, -9.703344, -24.541004)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island5" unique_id=1827610718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island5" unique_id=1798685612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island5" unique_id=833908665]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island6" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=577200831]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 17.639814, 3.506544, 11.833813)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island6" unique_id=2132736324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island6" unique_id=883207543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island6" unique_id=477535517]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="parkour island7" type="StaticBody3D" parent="map_geometry/smaller islands" unique_id=1428526064]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -9.487919, 6.912462, 11.833813)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/smaller islands/parkour island7" unique_id=388041619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island7" unique_id=29861146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/smaller islands/parkour island7" unique_id=1262282609]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="spawn islands" type="Node" parent="map_geometry" unique_id=894130986]
+
+[node name="small island" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=780043631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.123562, -2.4564476, 31.886402)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island" unique_id=1297777831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island" unique_id=1572617678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island" unique_id=135409292]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="small island2" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=1290640731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.695122, -2.4564476, 28.316036)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island2" unique_id=1659105147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island2" unique_id=2095716242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island2" unique_id=528609875]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="small island3" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=1515158761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.337534, -2.4564476, -4.881893)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island3" unique_id=532018384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island3" unique_id=1517940594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island3" unique_id=1305639742]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="small island4" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=1180940350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.471106, -2.4564476, -42.051796)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island4" unique_id=269553792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island4" unique_id=647890275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island4" unique_id=127694395]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="small island5" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=1337713645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.77993, -2.4564476, -45.37178)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island5" unique_id=1747346843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island5" unique_id=709354525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island5" unique_id=211563954]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="small island6" type="StaticBody3D" parent="map_geometry/spawn islands" unique_id=1336469154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.042313, -2.4564476, -7.742527)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/spawn islands/small island6" unique_id=56070430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5780182, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/spawn islands/small island6" unique_id=295452820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7173443, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_37b0k")
+
+[node name="stone part" type="MeshInstance3D" parent="map_geometry/spawn islands/small island6" unique_id=1608051847]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, -0.44891024, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_y1f03")
+
+[node name="side islands 1" type="Node" parent="map_geometry" unique_id=1077476420]
+
+[node name="side_island" type="StaticBody3D" parent="map_geometry/side islands 1" unique_id=1933618602]
+transform = Transform3D(1.1942321, 0, -1.6043097, 0, 2, 0, 1.6043097, 0, 1.1942321, -59.089146, 5.7923183, 28.289589)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/side islands 1/side_island" unique_id=399584782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2355857, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/side islands 1/side_island" unique_id=1723528004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2114573, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_st5ch")
+
+[node name="side_island2" type="StaticBody3D" parent="map_geometry/side islands 1" unique_id=1640553272]
+transform = Transform3D(1.1942321, 0, -1.6043097, 0, 2, 0, 1.6043097, 0, 1.1942321, -52.57044, 8.184319, 33.236355)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map_geometry/side islands 1/side_island2" unique_id=173277407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3993225, 0)
+shape = SubResource("CylinderShape3D_jutmd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="map_geometry/side islands 1/side_island2" unique_id=693606437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2114573, 0)
+mesh = SubResource("CylinderMesh_8e20f")
+surface_material_override/0 = SubResource("StandardMaterial3D_xuyb6")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1134384948]
+environment = SubResource("Environment_v3bsq")
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=1479877704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.648243, 0)
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints" unique_id=1168336883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.311462, 0, -3.6080189)
+
+[node name="Marker3D2" type="Marker3D" parent="SpawnPoints" unique_id=1070373658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.736509, 0, 25.620777)
+
+[node name="Marker3D3" type="Marker3D" parent="SpawnPoints" unique_id=724320866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.675503, 0, 31.526503)
+
+[node name="Marker3D4" type="Marker3D" parent="SpawnPoints" unique_id=3077950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.464714, -2.19246, -8.131771)
+
+[node name="Marker3D5" type="Marker3D" parent="SpawnPoints" unique_id=2039527881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.773285, -2.19246, -44.54329)
+
+[node name="Marker3D6" type="Marker3D" parent="SpawnPoints" unique_id=1492885873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.017366, -2.19246, -42.335693)
+
+[node name="Players" type="Node3D" parent="." unique_id=1206276396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3628345, 0)
+
+[node name="void_plane" type="Area3D" parent="." unique_id=1501885876]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -22.234215, 0)
+script = ExtResource("3_aesq7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="void_plane" unique_id=90542057]
+shape = SubResource("WorldBoundaryShape3D_8e20f")
