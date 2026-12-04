@@ -13,7 +13,7 @@ const BUS_SFX: StringName = &"SFX"
 const BUS_UI: StringName = &"UI"
 
 const MUSIC_CATALOG: Dictionary = {
-	&"menu": "res://assets/audio/music/menu.ogg",
+	&"menu": "res://assets/audio/music/menu.mp3",
 	&"lobby": "res://assets/audio/music/lobby.ogg",
 	&"match_calm": "res://assets/audio/music/match_calm.ogg",
 	&"match_danger": "res://assets/audio/music/match_danger.ogg",
