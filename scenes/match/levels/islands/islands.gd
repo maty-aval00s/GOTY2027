@@ -20,6 +20,9 @@ func spawn_player_randomly(player_inst: Player) -> void:
 
 func handle_player_fell(player: Player) -> void:
 	print("player fell")
+	AudioManager.play_sfx_attached(&"void_fall", player)
+	if not multiplayer.is_server():
+		return
 	var owner_id := player.get_multiplayer_authority()
 	TagGame.request_tag_by_map(owner_id)
 	spawn_player_randomly(player)

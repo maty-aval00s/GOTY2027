@@ -26,6 +26,7 @@ Game="res://autoloads/game.tscn"
 Lobby="res://autoloads/lobby.tscn"
 LevelManager="*res://autoloads/level_manager.gd"
 TagGame="*uid://uxhiifvhpphc"
+AudioManager="*res://autoloads/audio_manager.gd"
 
 [debug]
 

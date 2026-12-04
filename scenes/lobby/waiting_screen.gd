@@ -25,8 +25,12 @@ var _launching: bool = false
 
 
 
+var _last_countdown_second: int = -1
+
+
 func _ready() -> void:
 	_launching = false
+	AudioManager.play_music(&"lobby")
 	player_name.text = Game.instance.get_current_player().name
 	ready_button.pressed.connect(_toggle_ready)
 	Game.instance.players_updated.connect(_handle_players_updated)
@@ -60,7 +64,11 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	game_start_counter.text = str(int(ceil(start_timer.time_left)))
+	var seconds: int = int(ceil(start_timer.time_left))
+	game_start_counter.text = str(seconds)
+	if not start_timer.is_stopped() and seconds != _last_countdown_second and seconds > 0:
+		_last_countdown_second = seconds
+		AudioManager.play_ui(&"ui_countdown_tick")
 
 
 func _is_server() -> bool:
@@ -68,6 +76,7 @@ func _is_server() -> bool:
 
 
 func _toggle_ready() -> void:
+	AudioManager.play_ui(&"ui_confirm")
 	Game.instance.set_current_player_vote(not Game.instance.get_current_player().vote)
 	_update_player()
 
@@ -97,6 +106,7 @@ func _handle_players_updated() -> void:
 
 
 func _handle_back_pressed() -> void:
+	AudioManager.play_ui(&"ui_back")
 	if _is_server():
 		Lobby.instance.go_to_host()
 	else:
@@ -104,6 +114,7 @@ func _handle_back_pressed() -> void:
 
 
 func _handle_role_pressed() -> void:
+	AudioManager.play_ui(&"ui_click")
 	map_container.hide()
 	role_container.visible = not role_container.visible
 
@@ -111,6 +122,7 @@ func _handle_role_pressed() -> void:
 func _handle_map_pressed() -> void:
 	if not _is_server() or not start_timer.is_stopped() or _launching:
 		return
+	AudioManager.play_ui(&"ui_click")
 	role_container.hide()
 	map_container.visible = not map_container.visible
 
@@ -135,6 +147,7 @@ func _fill_map_container() -> void:
 
 
 func _update_role(role: Statics.Role) -> void:
+	AudioManager.play_ui(&"ui_confirm")
 	Game.instance.set_current_player_role(role)
 	role_button.text = Statics.get_role_name(role)
 	role_container.hide()
@@ -143,6 +156,7 @@ func _update_role(role: Statics.Role) -> void:
 func _select_map(index: int) -> void:
 	if not _is_server() or not start_timer.is_stopped() or _launching:
 		return
+	AudioManager.play_ui(&"ui_confirm")
 	LevelManager.set_level_index(index)
 	_sync_map_selection.rpc(LevelManager.current_level_index)
 	map_container.hide()
@@ -166,11 +180,13 @@ func _handle_vote_updated() -> void:
 func _start_timer() -> void:
 	if _launching:
 		return
+	_last_countdown_second = -1
 	start_timer.start()
 	game_start_container.show()
 	role_button.disabled = true
 	map_container.hide()
 	_update_map_controls()
+	AudioManager.play_ui(&"ui_confirm")
 
 
 @rpc("reliable", "call_local")

@@ -160,6 +160,8 @@ func _apply_explosion_on_peers(
 	exponent: float,
 	center_height: float
 ) -> void:
+	AudioManager.play_sfx_at(&"bomb_explode", explosion_center, 0.04)
+
 	for node: Node in get_tree().get_nodes_in_group("players"):
 		var player: Player = node as Player
 		if player == null or not player.is_multiplayer_authority():

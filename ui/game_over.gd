@@ -12,6 +12,7 @@ const FACING_CAMERA: float = PI
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	AudioManager.play_music(&"podium", 0.8)
 	camera.look_at(Vector3(0.0, 1.15, 0.2))
 	menu_button.pressed.connect(_return_to_menu)
 	menu_button.grab_focus()
@@ -62,4 +63,5 @@ func _loser_transform(index: int, _total: int) -> Transform3D:
 
 
 func _return_to_menu() -> void:
+	AudioManager.play_ui(&"ui_click")
 	Lobby.instance.go_to_menu()

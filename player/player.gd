@@ -133,6 +133,10 @@ var podium_mode: bool = false
 var _player_name: String = ""
 var _tag_timer_label: Label
 
+var _footstep_timer: float = 0.0
+var _was_sprinting: bool = false
+var _was_grapple_pulling: bool = false
+
 # ============================================================
 # Initialization
 # ============================================================
@@ -385,6 +389,11 @@ func _physics_process(delta: float) -> void:
 		_remote_just_jumped = false
 		_remote_was_on_floor = _remote_is_on_floor
 
+		if just_jumped:
+			_play_player_sfx(&"jump", 0.05)
+		if just_landed:
+			_play_player_sfx(&"land", 0.04)
+
 		# ----------------------------------------------------
 		# Remote slide animation state
 		# ----------------------------------------------------
@@ -393,11 +402,19 @@ func _physics_process(delta: float) -> void:
 
 			if _remote_is_sliding:
 				start_slide_animation()
+				_play_player_sfx(&"slide")
 
 			else:
 				stop_slide_animation()
 
 		_remote_was_sliding = _remote_is_sliding
+
+		if (
+			is_moving
+			and _remote_is_on_floor
+			and not _remote_is_sliding
+		):
+			_tick_footsteps(delta, false)
 
 		_update_animation_state(
 			is_moving,
@@ -529,11 +546,13 @@ func _physics_process(delta: float) -> void:
 
 			velocity.y = jump_speed
 			just_jumped = true
+			_play_player_sfx(&"jump", 0.04)
 
 		elif air_jumps_left > 0:
 			air_jumps_left -= 1
 			velocity.y = double_jump_speed
 			just_jumped = true
+			_play_player_sfx(&"double_jump", 0.04)
 
 
 	# --------------------------------------------------------
@@ -544,6 +563,7 @@ func _physics_process(delta: float) -> void:
 		if slide.can_start(self):
 			slide.start(self)
 			start_slide_animation()
+			_play_player_sfx(&"slide")
 
 
 	# --------------------------------------------------------
@@ -628,6 +648,10 @@ func _physics_process(delta: float) -> void:
 	var is_sprinting: bool = \
 		Input.is_action_pressed("sprint")
 
+	if is_sprinting and not _was_sprinting and is_on_floor():
+		_play_player_sfx(&"sprint", 0.03)
+	_was_sprinting = is_sprinting
+
 	if is_sprinting:
 		move_speed = (
 			max_move_speed
@@ -706,6 +730,26 @@ func _physics_process(delta: float) -> void:
 	var just_landed: bool = (not was_on_floor and is_on_floor())
 	var moving: bool = (move_input.length_squared() > 0.01)
 	var on_floor: bool = is_on_floor()
+
+	if just_landed:
+		_play_player_sfx(&"land", 0.04)
+
+	if (
+		moving
+		and on_floor
+		and not slide.active
+		and not dash.is_dashing()
+		and not climb.is_climbing
+	):
+		_tick_footsteps(delta, is_sprinting)
+	else:
+		_footstep_timer = 0.0
+
+	if grapple.is_pulling() and not _was_grapple_pulling:
+		_play_player_sfx(&"grapple_launch")
+	elif _was_grapple_pulling and not grapple.is_pulling():
+		_play_player_sfx(&"grapple_release")
+	_was_grapple_pulling = grapple.is_pulling()
 
 	_update_animation_state(
 		moving,
@@ -789,8 +833,26 @@ func test() -> void:
 
 # climbing
 
+func _play_player_sfx(id: StringName, pitch_variance: float = 0.0) -> void:
+	if podium_mode:
+		return
+	if is_multiplayer_authority():
+		AudioManager.play_sfx(id, Vector3.ZERO, pitch_variance)
+	else:
+		AudioManager.play_sfx_at(id, global_position, pitch_variance)
+
+
+func _tick_footsteps(delta: float, sprinting: bool) -> void:
+	_footstep_timer -= delta
+	if _footstep_timer > 0.0:
+		return
+	_footstep_timer = 0.28 if sprinting else 0.38
+	_play_player_sfx(&"footstep", 0.08)
+
+
 func _on_climb_started(duration: float) -> void:
 	animations.play_climb(duration)
+	_play_player_sfx(&"climb")
 
 # ============================================================
 # Extra Speed (Role)
@@ -848,16 +910,18 @@ func _handle_dash_input() -> void:
 	if slide.active:
 		return
 
-	if not dash.try_start(role, self):
+	if dash.try_start(role, self):
+		_play_player_sfx(&"dash", 0.05)
+		return
 
-		if role != Statics.Role.rapido:
-			Debug.log(
-				"Rol: %s. El dash es solo de rapido."
-				% Statics.get_role_name(role)
-			)
+	if role != Statics.Role.rapido:
+		Debug.log(
+			"Rol: %s. El dash es solo de rapido."
+			% Statics.get_role_name(role)
+		)
 
-		elif dash.is_on_cooldown():
-			Debug.log("Dash en espera")
+	elif dash.is_on_cooldown():
+		Debug.log("Dash en espera")
 
 # ============================================================
 # Bomb
@@ -869,6 +933,7 @@ func _handle_bomb_input() -> void:
 		return
 
 	if bomb.try_launch(role, camera_3d, self):
+		_play_player_sfx(&"bomb_launch")
 		return
 
 	if role != Statics.Role.doble_vida:
@@ -1144,15 +1209,14 @@ func send_data(
 	_remote_is_on_floor = on_floor
 	_remote_onledge = on_ledge
 
-	_remote_grapple_visible = \
-		grapple_visible
+	if grapple_visible and not _remote_grapple_visible:
+		_play_player_sfx(&"grapple_launch")
+	elif not grapple_visible and _remote_grapple_visible:
+		_play_player_sfx(&"grapple_release")
 
-	_remote_grapple_point = \
-		grapple_point
-
-	_remote_is_sliding = \
-		is_sliding
-
+	_remote_grapple_visible = grapple_visible
+	_remote_grapple_point = grapple_point
+	_remote_is_sliding = is_sliding
 
 	if just_jumped:
 		_remote_just_jumped = true
