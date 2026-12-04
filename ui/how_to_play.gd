@@ -10,7 +10,7 @@ const MAIN_MENU_PATH: String = "res://ui/main_menu.tscn"
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	AudioManager.play_music(&"menu")
-	body.text = _build_text()
+	body.text = build_text()
 	back_button.pressed.connect(_go_back)
 	back_button.grab_focus()
 
@@ -25,7 +25,7 @@ func _go_back() -> void:
 	get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 
-func _build_text() -> String:
+static func build_text() -> String:
 	var t: String = ""
 
 	t += "[font_size=30][color=#FFD23F]Objetivo[/color][/font_size]\n"

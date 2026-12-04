@@ -213,6 +213,9 @@ func setup(player_data: Statics.PlayerData) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_multiplayer_authority():
 		return
+		
+	if PauseMenu.is_open:
+		return
 
 	if event.is_action_pressed("test"):
 		test.rpc()
@@ -469,10 +472,10 @@ func _physics_process(delta: float) -> void:
 	# --------------------------------------------------------
 	# Grapple input
 	# --------------------------------------------------------
-
-	_handle_grapple_input()
-	_handle_dash_input()
-	_handle_bomb_input()
+	if not PauseMenu.is_open:
+		_handle_grapple_input()
+		_handle_dash_input()
+		_handle_bomb_input()
 
 	# --------------------------------------------------------
 	# Grapple movement
@@ -535,7 +538,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		air_jumps_left = _max_air_jumps()
 
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") and not PauseMenu.is_open:
 		if is_on_floor():
 			if slide.active:
 				slide.stop()
@@ -556,7 +559,7 @@ func _physics_process(delta: float) -> void:
 	# Slide start
 	# --------------------------------------------------------
 
-	if (Input.is_action_just_pressed("crouch") and not dash.is_dashing()):
+	if (Input.is_action_just_pressed("crouch") and not dash.is_dashing() and not PauseMenu.is_open):
 		if slide.can_start(self):
 			slide.start(self)
 			start_slide_animation()
@@ -625,7 +628,9 @@ func _physics_process(delta: float) -> void:
 		"move_backward"
 	)
 
-
+	if PauseMenu.is_open:
+		move_input = Vector2.ZERO
+		
 	var direction: Vector3 = (
 		transform.basis
 		* Vector3(
