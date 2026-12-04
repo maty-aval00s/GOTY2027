@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://crg4d74uk4fug"
-path="res://.godot/imported/tung tung tung sahur_lowpoly.fbx-e7637d419ad0369fe1464685d9d68a8d.scn"
+uid="uid://cj6yw2i1l066b"
+path="res://.godot/imported/T-Pose - 2025-05-01T205533_598.fbx-503b82604202092165f5ae9d98e8a747.scn"
 
 [deps]
 
-source_file="res://models/tung tung tung sahur/imported/tung tung tung sahur_lowpoly.fbx"
-dest_files=["res://.godot/imported/tung tung tung sahur_lowpoly.fbx-e7637d419ad0369fe1464685d9d68a8d.scn"]
+source_file="res://models/tung tung tung sahur/source/T-Pose - 2025-05-01T205533_598.fbx"
+dest_files=["res://.godot/imported/T-Pose - 2025-05-01T205533_598.fbx-503b82604202092165f5ae9d98e8a747.scn"]
 
 [params]
 

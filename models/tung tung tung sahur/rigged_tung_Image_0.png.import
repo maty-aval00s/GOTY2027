@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://t5bm5apkffl0"
-path.s3tc="res://.godot/imported/Sahur.png-0ac7ef2fb15bba0de4c9820dd7ff2b9c.s3tc.ctex"
+uid="uid://c0tqytnygjp6f"
+path.s3tc="res://.godot/imported/rigged_tung_Image_0.png-7550d5b2657167a375e5b5e15e41d2d0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "726f8e3772e20d0a316f7949c25c3808"
+}
 
 [deps]
 
-source_file="res://models/tung tung tung sahur/imported/Sahur.png"
-dest_files=["res://.godot/imported/Sahur.png-0ac7ef2fb15bba0de4c9820dd7ff2b9c.s3tc.ctex"]
+source_file="res://models/tung tung tung sahur/rigged_tung_Image_0.png"
+dest_files=["res://.godot/imported/rigged_tung_Image_0.png-7550d5b2657167a375e5b5e15e41d2d0.s3tc.ctex"]
 
 [params]
 

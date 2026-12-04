@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://models/tung tung tung sahur/tung_tung_sahur_rigged.glb" id="1_sahur"]
+[ext_resource type="PackedScene" path="res://models/tung tung tung sahur/rigged_tung.glb" id="1_sahur"]
 
 [node name="TungTungSahur" type="Node3D"]
 
