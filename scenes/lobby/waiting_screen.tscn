@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://cgsspji18smle" path="res://scenes/lobby/lobby_screen.tscn" id="1_1g6tu"]
 [ext_resource type="Script" uid="uid://d1urh7pr0l6lh" path="res://scenes/lobby/waiting_screen.gd" id="2_a2sqk"]
 [ext_resource type="PackedScene" uid="uid://iobnvr8f3tkm" path="res://scenes/lobby/lobby_player.tscn" id="2_wjc1o"]
-[ext_resource type="Texture2D" uid="uid://tw8t38ns0seh" path="res://icon.svg" id="3_0nkhr"]
+[ext_resource type="Texture2D" path="res://icon.png" id="3_0nkhr"]
 
 [node name="WaitingScreen" unique_id=1676594959 instance=ExtResource("1_1g6tu")]
 script = ExtResource("2_a2sqk")
 
 [node name="Label" parent="MarginContainer2/VBoxContainer/Panel" parent_id_path=PackedInt32Array(519010346) index="0" unique_id=1499382565]
-text = "Lobby"
+text = "MLG LOBBY"
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" parent_id_path=PackedInt32Array(1946858550) index="0" unique_id=795054426]
 custom_minimum_size = Vector2(629, 375)
@@ -56,7 +56,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Wating for players ..."
+text = "WAITING FOR PLAYERS ..."
 horizontal_alignment = 1
 
 [node name="MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2" type="PanelContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Control" parent_id_path=PackedInt32Array(1946858550) index="1" unique_id=1301845540]
@@ -85,10 +85,12 @@ theme_type_variation = &"Zero"
 
 [node name="PlayerTexture" type="TextureRect" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2/Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer/VBoxContainer" index="0" unique_id=648041720]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_0nkhr")
-stretch_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PlayerName" type="Label" parent="MarginContainer2/VBoxContainer/MarginContainer/Control/MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer2/Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel_MarginContainer2_VBoxContainer_MarginContainer_Panel#PanelContainer#MarginContainer/VBoxContainer" index="1" unique_id=1334484437]
 unique_name_in_owner = true
@@ -177,7 +179,7 @@ theme_type_variation = &"Zero"
 unique_name_in_owner = true
 layout_mode = 2
 disabled = true
-text = "Ready"
+text = "READY UP"
 
 [node name="GameStartContainer" type="PanelContainer" parent="." index="1" unique_id=903458054]
 unique_name_in_owner = true
@@ -205,7 +207,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="GameStartContainer/MarginContainer/VBoxContainer" index="0" unique_id=224121017]
 layout_mode = 2
-text = "Game starting"
+text = "GAME STARTING — GET REKT"
 horizontal_alignment = 1
 
 [node name="GameStartCounter" type="Label" parent="GameStartContainer/MarginContainer/VBoxContainer" index="1" unique_id=1395241976]
