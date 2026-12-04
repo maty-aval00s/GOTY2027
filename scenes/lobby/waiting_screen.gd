@@ -31,6 +31,7 @@ var _last_countdown_second: int = -1
 func _ready() -> void:
 	_launching = false
 	AudioManager.play_music(&"lobby")
+	var mlg: MlgBackdrop = MlgBackdrop.ensure_on(self)
 	player_name.text = Game.instance.get_current_player().name
 	ready_button.pressed.connect(_toggle_ready)
 	Game.instance.players_updated.connect(_handle_players_updated)
@@ -58,6 +59,8 @@ func _ready() -> void:
 		role_button.text = Statics.get_role_name(role)
 		if role == Statics.Role.NONE:
 			role_button.text = "Role?"
+
+	mlg.bind_buttons(self)
 
 	if _is_server():
 		_sync_map_selection.rpc(LevelManager.current_level_index)

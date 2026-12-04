@@ -60,7 +60,7 @@ offset_left = -314.0
 offset_top = -68.0
 offset_right = -250.0
 offset_bottom = -4.0
-text = "く"
+text = "« BACK"
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/VBoxContainer" unique_id=744298589]
 layout_mode = 2
