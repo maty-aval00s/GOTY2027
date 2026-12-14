@@ -16,6 +16,10 @@ var _controls_box: VBoxContainer
 var _continue_button: Button
 var _prev_mouse_mode: Input.MouseMode = Input.MOUSE_MODE_CAPTURED
 
+## si está asignado, "Salir al menú" lo llama en vez de cerrar el lobby
+## el entrenamiento lo usa para no cortar una partida que no existe
+var exit_override: Callable = Callable()
+
 
 func _ready() -> void:
 	layer = 50
@@ -54,9 +58,6 @@ func close() -> void:
 	Input.mouse_mode = _prev_mouse_mode
 
 
-# ============================================================
-# Acciones
-# ============================================================
 
 func _on_continue() -> void:
 	close()
@@ -76,14 +77,14 @@ func _show_main() -> void:
 func _on_exit() -> void:
 	is_open = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	# Cierra la conexión y vuelve al menú. Si sale el host, los demás
-	# reciben "servidor desconectado"; si sale un cliente, TagGame lo saca.
+	if exit_override.is_valid():
+		exit_override.call()
+		return
+	# cierra la conexión y vuelve al menu. Si sale el host, los demás
+	# reciben "servidor desconectado", si sale un cliente TagGame lo saca
 	Lobby.instance.go_to_menu()
 
 
-# ============================================================
-# UI (construida por código, no necesita .tscn)
-# ============================================================
 
 func _build_ui() -> void:
 	_root = Control.new()
@@ -93,7 +94,7 @@ func _build_ui() -> void:
 		_root.theme = load(THEME_PATH) as Theme
 	add_child(_root)
 
-	# Fondo oscuro
+	# fondo oscuro
 	var dim: ColorRect = ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.6)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -119,7 +120,6 @@ func _build_ui() -> void:
 	var stack: VBoxContainer = VBoxContainer.new()
 	panel.add_child(stack)
 
-	# --- Menú principal de pausa ---
 	_main_box = VBoxContainer.new()
 	_main_box.add_theme_constant_override("separation", 16)
 	stack.add_child(_main_box)
@@ -142,7 +142,6 @@ func _build_ui() -> void:
 	_main_box.add_child(_make_button("Controles", _on_controls))
 	_main_box.add_child(_make_button("Salir al menú", _on_exit))
 
-	# --- Panel de controles ---
 	_controls_box = VBoxContainer.new()
 	_controls_box.add_theme_constant_override("separation", 16)
 	_controls_box.visible = false
@@ -154,7 +153,7 @@ func _build_ui() -> void:
 	body.custom_minimum_size = Vector2(760, 420)
 	body.add_theme_font_size_override("normal_font_size", 18)
 	body.add_theme_font_size_override("bold_font_size", 18)
-	body.text = HowToPlay.build_text()
+	body.text = InputPrompts.pause_controls_bbcode()
 	_controls_box.add_child(body)
 
 	_controls_box.add_child(_make_button("Volver", _show_main))

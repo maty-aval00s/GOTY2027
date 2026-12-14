@@ -77,10 +77,10 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "JOIN"
 
-[node name="HowToPlay" type="Button" parent="Center/MainColumn/MenuPanel/ButtonBox"]
+[node name="Tutorial" type="Button" parent="Center/MainColumn/MenuPanel/ButtonBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "HOW TO PLAY"
+text = "TUTORIAL"
 
 [node name="Credits" type="Button" parent="Center/MainColumn/MenuPanel/ButtonBox"]
 unique_name_in_owner = true

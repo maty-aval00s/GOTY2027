@@ -4,7 +4,7 @@ extends Control
 
 @onready var host: Button = %Host
 @onready var join: Button = %Join
-@onready var how_to_play: Button = %HowToPlay
+@onready var tutorial: Button = %Tutorial
 @onready var credits: Button = %Credits
 @onready var quit: Button = %Quit
 @onready var title: Label = %Title
@@ -36,9 +36,9 @@ func _ready() -> void:
 		AudioManager.play_ui(&"ui_click")
 		get_tree().change_scene_to_file("res://scenes/lobby/join_screen.tscn")
 	)
-	how_to_play.pressed.connect(func() -> void:
+	tutorial.pressed.connect(func() -> void:
 		AudioManager.play_ui(&"ui_click")
-		get_tree().change_scene_to_file("res://ui/how_to_play.tscn")
+		get_tree().change_scene_to_file("res://tutorial/tutorial_range.tscn")
 	)
 	credits.pressed.connect(func() -> void:
 		AudioManager.play_ui(&"ui_click")

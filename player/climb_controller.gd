@@ -6,6 +6,7 @@ extends Node
 var cooldown: float = 0.5
 var cooldown_left: float = 0.0
 var is_climbing: bool = false
+var _tween: Tween
 
 # signals
 signal climb_started(duration: float)
@@ -22,10 +23,18 @@ func start_climb(body: CharacterBody3D, ledge_point: Vector3) -> void:
 
 	var duration: float = 0.5
 	climb_started.emit(duration)
-	var tween: Tween = create_tween()
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(body, "global_position", target_pos, duration)
+	_tween.finished.connect(_on_climb_finished.bind(body))
 
-	tween.tween_property(body, "global_position", target_pos, duration)
-	tween.finished.connect(_on_climb_finished.bind(body))
+
+func cancel() -> void:
+	is_climbing = false
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+		_tween = null
 
 
 func _on_climb_finished(body: CharacterBody3D) -> void:

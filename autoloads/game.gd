@@ -213,4 +213,4 @@ func _handle_node_added(node: Node) -> void:
 		# Scene has been changed
 		change_window_scale = node is MainMenu or node is LobbyHostScreen or \
 			node is LobbyJoinScreen or node is LobbyWaitingScreen or node is Credits or \
-			node is HowToPlay
+			node is TutorialRange
